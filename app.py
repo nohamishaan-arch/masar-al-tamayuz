@@ -53,10 +53,8 @@ ACCESS_CODES = {
 # ---------------------------------------------------------
 @st.cache_data
 def load_and_process_data():
-        file_path = "استبيان_وعي_الطلاب_مدى_إدراك_طلبة_المرحلة_الأولى_لقيمة_تخصصاتهم (1).xlsx"
-
+    file_path = "استبيان_وعي_الطلاب_مدى_إدراك_طلبة_المرحلة_الأولى_لقيمة_تخصصاتهم (1).xlsx"
     df = pd.read_excel(file_path, sheet_name="ردود النموذج 1")
-
     col_map = {
         df.columns[0]: "timestamp",
         df.columns[1]: "department_ar",

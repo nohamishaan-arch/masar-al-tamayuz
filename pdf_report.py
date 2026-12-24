@@ -1,4 +1,4 @@
-from datetime import datetime
+ from datetime import datetime
 from fpdf import FPDF
 
 
@@ -118,6 +118,7 @@ def generate_english_pdf(*args, **kwargs):
   ]
 
   for title, diag, action in cards:
+    pdf.set_x(pdf.l_margin)
     pdf.set_font("Helvetica", "B", 11)
     if "CRITICAL" in title:
       pdf.set_text_color(180, 40, 40)
@@ -125,22 +126,28 @@ def generate_english_pdf(*args, **kwargs):
       pdf.set_text_color(200, 100, 0)
     else:
       pdf.set_text_color(20, 80, 140)
-    pdf.multi_cell(0, 6, title)
+    pdf.multi_cell(pdf.epw, 6, title)
+
+    pdf.set_x(pdf.l_margin)
     pdf.set_font("Helvetica", "", 10)
     pdf.set_text_color(40, 40, 40)
-    pdf.multi_cell(0, 6, f"  {diag}")
-    pdf.multi_cell(0, 6, f"  {action}")
+    pdf.multi_cell(pdf.epw, 6, f"  {diag}")
+
+    pdf.set_x(pdf.l_margin)
+    pdf.multi_cell(pdf.epw, 6, f"  {action}")
     pdf.ln(3)
 
   # 3. Official Briefing
+  pdf.set_x(pdf.l_margin)
   pdf.ln(2)
   pdf.set_font("Helvetica", "B", 13)
   pdf.set_text_color(20, 54, 93)
   pdf.cell(0, 8, "3. Executive Action Summary", ln=True)
+  pdf.set_x(pdf.l_margin)
   pdf.set_font("Helvetica", "", 10)
   pdf.set_text_color(40, 40, 40)
   pdf.multi_cell(
-      0,
+      pdf.epw,
       6,
       (
           "Heads of Departments are requested to initiate the Phase-1 remedial"

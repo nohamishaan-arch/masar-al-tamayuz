@@ -94,12 +94,16 @@ def generate_english_pdf(*args, **kwargs):
       pdf.set_text_color(200, 100, 0)
     else:
       pdf.set_text_color(20, 80, 140)
-    pdf.multi_cell(180, 6, title)
-    pdf.set_font("Helvetica", "", 10)
-    pdf.set_text_color(40, 40, 40)
-    pdf.multi_cell(180, 6, f"  {diag}")
-    pdf.multi_cell(180, 6, f"  {action}")
-    pdf.ln(3)
+        pdf.set_x(10)
+        pdf.multi_cell(180, 6, title)
+        pdf.set_font("Helvetica", "", 10)
+        pdf.set_text_color(40, 40, 40)
+        pdf.set_x(10)
+        pdf.multi_cell(180, 6, f"  {diag}")
+        pdf.set_x(10)
+        pdf.multi_cell(180, 6, f"  {action}")
+        pdf.ln(3)
+
 
     pdf.ln(2)
     pdf.set_font("Helvetica", "B", 13)

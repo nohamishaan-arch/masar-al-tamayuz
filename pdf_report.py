@@ -98,8 +98,8 @@ def generate_english_pdf(*args, **kwargs):
     pdf.set_font("Helvetica", "", 10)
     pdf.set_text_color(40, 40, 40)
     pdf.multi_cell(180, 6, f"  {diag}")
-            pdf.multi_cell(180, 6, f"  {action}")
-        pdf.ln(3)
+    pdf.multi_cell(180, 6, f"  {action}")
+    pdf.ln(3)
 
     pdf.ln(2)
     pdf.set_font("Helvetica", "B", 13)

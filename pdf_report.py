@@ -98,4 +98,21 @@ def generate_english_pdf(*args, **kwargs):
     pdf.set_font("Helvetica", "", 10)
     pdf.set_text_color(40, 40, 40)
     pdf.multi_cell(180, 6, f"  {diag}")
-    pdf.multi_cell(180, 6, f"
+            pdf.multi_cell(180, 6, f"  {action}")
+        pdf.ln(3)
+
+    pdf.ln(2)
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.set_text_color(20, 54, 93)
+    pdf.cell(180, 8, "3. Executive Summary", ln=True)
+    pdf.set_font("Helvetica", "", 10)
+    pdf.set_text_color(40, 40, 40)
+    summary = (
+        "Heads of Departments should start Phase-1 "
+        "remedial lectures within two weeks and report "
+        "student participation to the Dean's Office."
+    )
+    pdf.multi_cell(180, 6, summary)
+
+    return bytes(pdf.output())
+
